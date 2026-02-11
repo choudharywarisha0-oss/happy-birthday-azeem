@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Azeem</title>
+
+<style>
+html,body{
+  margin:0;padding:0;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+.slide{
+  position:absolute;
+  width:100vw;height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  transition:transform 1s ease;
+}
+button{
+  padding:14px 36px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(45deg,#ff1744,#ff5c8a);
+  color:#fff;
+  font-size:18px;
+  box-shadow:0 0 20px rgba(255,23,68,.6);
+  cursor:pointer;
+}
+
+/* PAGE 1 */
+#p1{background:#000;color:#fff;}
+#overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.55);
+}
+#heartCanvas{
+  position:absolute;
+  inset:0;
+}
+#openBtn{
+  position:relative;
+  z-index:3;
+  margin-top:320px;
+}
+
+/* OTHER PAGES */
+#p2,#p3,#p4,#p5{transform:translateY(100%);}
+
+img{
+  width:230px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+/* CARD */
+.card{
+  width:300px;height:380px;
+  perspective:1200px;
+}
+.card-inner{
+  width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:1s;
+}
+.card.open .card-inner{transform:rotateY(180deg);}
+.face{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  border-radius:16px;
+  padding:15px;
+  box-sizing:border-box;
+  overflow-y:auto;
+}
+.front{
+  background:#ffd6dc;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:bold;
+}
+.back{
+  background:#fff;
+  transform:rotateY(180deg);
+  font-size:15px;
+}
+
+/* SCRATCH */
+.scratch-box{
+  position:relative;
+  width:260px;height:90px;
+}
+.scratch-text{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  color:#ff1744;
+  background:#fff;
+}
+#scratch{
+  position:absolute;
+  inset:0;
+}
+
+/* COLLAGE */
+.collage{
+  display:grid;
+  grid-template-columns:repeat(2,150px);
+  gap:10px;
+}
+.collage img{
+  width:150px;height:150px;
+  object-fit:cover;
+}
+.gifs img{
+  width:140px;
+  margin:6px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/03/audio_4c5c61c4e3.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="slide" id="p1">
+  <canvas id="heartCanvas"></canvas>
+  <div id="overlay"></div>
+  <button id="openBtn" onclick="next(1)">Open ❤️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="slide" id="p2">
+  <img src="https://i.postimg.cc/cvDGRpcF/IMG-20260202-115222-692.jpg">
+  <h2>You’re trouble… the good kind 😌</h2>
+  <button onclick="next(2)">Continue</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="slide" id="p3">
+  <div class="card" onclick="openCard()">
+    <div class="card-inner">
+      <div class="face front">Tap to open 💌</div>
+      <div class="face back">
+        <img src="https://i.postimg.cc/LqnKNxCh/IMG-20260202-115215-431.jpg" width="100%">
+        <p>
+Happy Birthday ❤️<br><br>
+
+Mister “I’m busy” — you never have time,  
+but somehow you still manage to stay in my head all day 😒<br><br>
+
+Late replies,0 calls…  
+yet one smile from you fixes everything.<br><br>
+
+Today, no excuses — you’re mine 😏<br><br>
+
+<i>If you’re still reading this… yes, you were supposed to scroll 😌</i>
+        </p>
+      </div>
+    </div>
+  </div>
+  <button onclick="next(3)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="slide" id="p4">
+  <h3>Scratch to reveal ✨</h3>
+  <div class="scratch-box">
+    <div class="scratch-text">Love you to the moon baby🌙</div>
+    <canvas id="scratch"></canvas>
+  </div>
+  <button onclick="next(4)">Final</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="slide" id="p5">
+  <h1>Happy Birthday Handsome 💖</h1>
+
+  <div class="collage">
+    <img src="https://i.postimg.cc/cvDGRpcF/IMG-20260202-115222-692.jpg">
+    <img src="https://i.postimg.cc/LqnKNxCh/IMG-20260202-115215-431.jpg">
+    <img src="https://i.postimg.cc/Rqg6HTt8/Screenshot-20260209-112447.jpg">
+    <img src="https://i.postimg.cc/752fj8RH/Screenshot-20260209-112437.jpg">
+  </div>
+
+  <div class="gifs">
+    <img src="https://media.giphy.com/media/G3va31oEEnIkM/giphy.gif">
+    <img src="https://media.giphy.com/media/wnsgren9NtITS/giphy.gif">
+  </div>
+</div>
+
+<script>
+function next(n){
+  const m=document.getElementById("music");
+  if(m.paused){m.volume=.6;m.play().catch(()=>{});}
+  document.getElementById("p"+n).style.transform="translateY(-100%)";
+  document.getElementById("p"+(n+1)).style.transform="translateY(0)";
+}
+function openCard(){
+  document.querySelector(".card").classList.toggle("open");
+}
+
+/* SCRATCH FIX */
+const s=document.getElementById("scratch"),ctx=s.getContext("2d");
+s.width=260;s.height=90;
+ctx.fillStyle="#bcdcff";ctx.fillRect(0,0,260,90);
+ctx.globalCompositeOperation="destination-out";
+let draw=false;
+function scratch(e){
+  const r=s.getBoundingClientRect();
+  const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+  const y=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+  ctx.beginPath();ctx.arc(x,y,15,0,Math.PI*2);ctx.fill();
+}
+["mousedown","touchstart"].forEach(e=>s.addEventListener(e,()=>draw=true));
+["mouseup","touchend"].forEach(e=>s.addEventListener(e,()=>draw=false));
+["mousemove","touchmove"].forEach(e=>s.addEventListener(e,e2=>{if(draw)scratch(e2)}));
+
+/* HEART */
+const c=document.getElementById("heartCanvas"),h=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+let t=0;
+function heart(){
+ h.clearRect(0,0,c.width,c.height);
+ h.strokeStyle="#ff1744";
+ h.shadowColor="#ff1744";
+ h.shadowBlur=20;
+ h.lineWidth=3;
+ h.beginPath();
+ for(let i=0;i<t;i++){
+  let a=i*.02;
+  let x=16*Math.sin(a)**3;
+  let y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));
+  h.lineTo(c.width/2+x*12,c.height/2+y*12);
+ }
+ h.stroke();
+ h.fillStyle="#fff";
+ h.font="bold 30px Arial";
+ h.textAlign="center";
+ h.fillText("Happy Birthday Azeem ❤️",c.width/2,c.height/2+10);
+ if(t<420)t++;
+ requestAnimationFrame(heart);
+}
+heart();
+</script>
+
+</body>
+  </html>
